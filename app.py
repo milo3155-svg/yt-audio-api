@@ -12,15 +12,10 @@ def health():
 @app.route("/audio/<video_id>")
 def get_audio(video_id):
     ydl_opts = {
-        "format": "bestaudio[ext=m4a]/bestaudio/best",
+        "format": "bestaudio/best",
         "quiet": True,
         "no_warnings": True,
         "skip_download": True,
-        "extractor_args": {
-            "youtube": {
-                "player_client": ["android_vr", "ios", "tv_embedded"],
-            }
-        },
     }
 
     secret_cookies = "/etc/secrets/cookies.txt"
