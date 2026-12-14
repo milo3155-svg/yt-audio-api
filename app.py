@@ -1,3 +1,4 @@
+import os
 from flask import Flask, jsonify
 import yt_dlp
 
@@ -20,6 +21,12 @@ def get_audio(video_id):
             }
         },
     }
+
+    if os.path.exists("/etc/secrets/cookies.txt"):
+        ydl_opts["cookiefile"] = "/etc/secrets/cookies.txt"
+    elif os.path.exists("cookies.txt"):
+        ydl_opts["cookiefile"] = "cookies.txt"
+
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(
