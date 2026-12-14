@@ -1,4 +1,5 @@
 import os
+import shutil
 from flask import Flask, jsonify
 import yt_dlp
 
@@ -22,8 +23,12 @@ def get_audio(video_id):
         },
     }
 
-    if os.path.exists("/etc/secrets/cookies.txt"):
-        ydl_opts["cookiefile"] = "/etc/secrets/cookies.txt"
+    secret_cookies = "/etc/secrets/cookies.txt"
+    tmp_cookies = "/tmp/cookies.txt"
+
+    if os.path.exists(secret_cookies):
+        shutil.copy(secret_cookies, tmp_cookies)
+        ydl_opts["cookiefile"] = tmp_cookies
     elif os.path.exists("cookies.txt"):
         ydl_opts["cookiefile"] = "cookies.txt"
 
