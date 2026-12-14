@@ -16,6 +16,11 @@ def get_audio(video_id):
         "quiet": True,
         "no_warnings": True,
         "skip_download": True,
+        "extractor_args": {
+            "youtube": {
+                "player_client": ["tv", "mweb", "web"],
+            }
+        },
     }
 
     secret_cookies = "/etc/secrets/cookies.txt"
