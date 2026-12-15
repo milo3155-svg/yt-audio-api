@@ -20,8 +20,8 @@ def _extract_stream(video_id):
 
     ydl_opts = {
         "format": "bestaudio/best",
-        "quiet": True,
-        "no_warnings": True,
+        "quiet": False,
+        "no_warnings": False,
         "skip_download": True,
 
     }
